@@ -1,0 +1,618 @@
+﻿
+<Window x:Class="LiteBoost.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LiteBoost Liquid Glass"
+        Height="760" Width="1120"
+        MinHeight="650" MinWidth="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A101D"
+        Foreground="#F4F7FF"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <!-- GLASS COLORS -->
+        <SolidColorBrush x:Key="GlassBase" Color="#B817263B"/>
+        <SolidColorBrush x:Key="GlassBorder" Color="#45FFFFFF"/>
+        <SolidColorBrush x:Key="Muted" Color="#9BAAC1"/>
+        <SolidColorBrush x:Key="Accent" Color="#70B7FF"/>
+
+        <LinearGradientBrush x:Key="WindowBackground"
+                            StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#101D32" Offset="0"/>
+            <GradientStop Color="#0A1221" Offset="0.55"/>
+            <GradientStop Color="#17243A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassSurface"
+                            StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#D52A3D59" Offset="0"/>
+            <GradientStop Color="#B817263B" Offset="0.55"/>
+            <GradientStop Color="#A6101B2D" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassHighlight"
+                            StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#35FFFFFF" Offset="0"/>
+            <GradientStop Color="#08FFFFFF" Offset="0.45"/>
+            <GradientStop Color="#00FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="AccentGlass"
+                            StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#A64CA9FF" Offset="0"/>
+            <GradientStop Color="#754B83E8" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F0F4FC"/>
+        </Style>
+
+        <!-- GLASS CARD -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background"
+                    Value="{StaticResource GlassSurface}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource GlassBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="22"/>
+            <Setter Property="Margin" Value="0,0,14,16"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000"
+                                      BlurRadius="18"
+                                      ShadowDepth="5"
+                                      Opacity="0.20"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- NAVIGATION BUTTON -->
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="#00111B2D"/>
+            <Setter Property="Foreground" Value="#B8C6DA"/>
+            <Setter Property="BorderBrush" Value="#00FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="13"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface"
+                                        Property="Background"
+                                        Value="#354D6D94"/>
+                                <Setter TargetName="Surface"
+                                        Property="BorderBrush"
+                                        Value="#55FFFFFF"/>
+                                <Setter Property="Foreground"
+                                        Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface"
+                                        Property="Background"
+                                        Value="#80518DCA"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ACTION BUTTON -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Height" Value="43"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Background" Value="#80518DCA"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#65FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface"
+                                        Property="Background"
+                                        Value="#A66CB6FF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface"
+                                        Property="Opacity"
+                                        Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height" Value="9"/>
+            <Setter Property="Background" Value="#503D526E"/>
+            <Setter Property="Foreground" Value="#70B7FF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="#60111D30"/>
+            <Setter Property="Foreground" Value="#F0F4FC"/>
+            <Setter Property="BorderBrush" Value="#35FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- MAIN BACKGROUND -->
+    <Grid Background="{StaticResource WindowBackground}">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="225"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT GLASS SIDEBAR -->
+        <Border Grid.Column="0"
+                Margin="13"
+                CornerRadius="23"
+                Background="#B8122035"
+                BorderBrush="#45FFFFFF"
+                BorderThickness="1">
+
+            <Border.Effect>
+                <DropShadowEffect Color="#000000"
+                                  BlurRadius="24"
+                                  ShadowDepth="4"
+                                  Opacity="0.25"/>
+            </Border.Effect>
+
+            <DockPanel Margin="17">
+
+                <StackPanel DockPanel.Dock="Top">
+
+                    <TextBlock Text="LITEBOOST"
+                               FontSize="23"
+                               FontWeight="Bold"
+                               Foreground="#91C8FF"
+                               Margin="4,12,0,3"/>
+
+                    <TextBlock Text="LIQUID GLASS EDITION"
+                               FontSize="9"
+                               Foreground="#91A9C7"
+                               Margin="5,0,0,35"/>
+
+                    <TextBlock Text="MAIN"
+                               Foreground="#849AB7"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Margin="9,0,0,10"/>
+
+                    <Button x:Name="NavDashboard"
+                            Style="{StaticResource NavButton}"
+                            Content="◈   システム監視"
+                            Click="NavDashboard_Click"/>
+
+                    <Button x:Name="NavMemory"
+                            Style="{StaticResource NavButton}"
+                            Content="▦   メモリ管理"
+                            Click="NavMemory_Click"/>
+
+                    <Button x:Name="NavJunk"
+                            Style="{StaticResource NavButton}"
+                            Content="⌕   不要ファイル検出"
+                            Click="NavJunk_Click"/>
+
+                    <Button x:Name="NavStartup"
+                            Style="{StaticResource NavButton}"
+                            Content="⚙   スタートアップ"
+                            Click="NavStartup_Click"/>
+
+                    <TextBlock Text="SYSTEM"
+                               Foreground="#849AB7"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Margin="9,28,0,10"/>
+
+                    <Button x:Name="NavPC"
+                            Style="{StaticResource NavButton}"
+                            Content="▣   PC情報"
+                            Click="NavPC_Click"/>
+
+                    <Button x:Name="NavSettings"
+                            Style="{StaticResource NavButton}"
+                            Content="⚙   設定"
+                            Click="NavSettings_Click"/>
+
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom"
+                            Margin="0,0,0,8">
+
+                    <Border Background="#603D80B8"
+                            BorderBrush="#50FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="15"
+                            Padding="13">
+
+                        <StackPanel>
+                            <TextBlock Text="LITEBOOST ENGINE"
+                                       FontSize="10"
+                                       Foreground="#AFC5E1"/>
+
+                            <TextBlock Text="● Monitoring Active"
+                                       FontSize="11"
+                                       Foreground="#65E6A5"
+                                       Margin="0,9,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="LiteBoost v1.1"
+                               Foreground="#8194B0"
+                               FontSize="10"
+                               Margin="4,15,0,0"/>
+
+                </StackPanel>
+
+            </DockPanel>
+        </Border>
+
+        <!-- RIGHT CONTENT -->
+        <Grid Grid.Column="1">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="83"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- TOP GLASS HEADER -->
+            <Border Grid.Row="0"
+                    Margin="0,13,13,0"
+                    CornerRadius="20"
+                    Background="#80152236"
+                    BorderBrush="#35FFFFFF"
+                    BorderThickness="1">
+
+                <Grid Margin="25,0">
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="PageTitle"
+                                   Text="System Overview"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="PC PERFORMANCE MONITOR"
+                                   FontSize="9"
+                                   Foreground="#91A6C4"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Text="● SYSTEM ONLINE"
+                               Foreground="#65E6A5"
+                               FontSize="10"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"/>
+
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1"
+                          Margin="0,12,0,0"
+                          VerticalScrollBarVisibility="Auto">
+
+                <Grid Margin="24,15,10,25">
+
+                    <!-- DASHBOARD -->
+                    <StackPanel x:Name="DashboardPage">
+
+                        <TextBlock Text="System Overview"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock x:Name="CpuModelText"
+                                   Text="CPU: 読み込み中..."
+                                   Foreground="#9BAAC1"
+                                   FontSize="12"
+                                   Margin="0,6,0,25"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                    Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="CPU UTILIZATION"
+                                               Foreground="#9BAAC1"
+                                               FontSize="10"/>
+
+                                    <TextBlock x:Name="CpuText"
+                                               Text="CPU使用率: --%"
+                                               FontSize="27"
+                                               FontWeight="SemiBold"
+                                               Margin="0,17"/>
+
+                                    <ProgressBar x:Name="CpuBar"
+                                                 Maximum="100"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="CPU TEMPERATURE"
+                                               Foreground="#9BAAC1"
+                                               FontSize="10"/>
+
+                                    <TextBlock x:Name="CpuTempText"
+                                               Text="CPU温度: 未取得"
+                                               FontSize="25"
+                                               Foreground="#FFC77D"
+                                               Margin="0,17"
+                                               Cursor="Hand"
+                                               MouseLeftButtonUp="CpuTempText_MouseLeftButtonUp"/>
+
+                                    <TextBlock Text="Temperature Sensor"
+                                               Foreground="#9BAAC1"
+                                               FontSize="10"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="MEMORY MONITOR"
+                                           Foreground="#9BAAC1"
+                                           FontSize="10"/>
+
+                                <TextBlock x:Name="RamText"
+                                           Text="RAM使用率: --%"
+                                           FontSize="28"
+                                           FontWeight="SemiBold"
+                                           Margin="0,14"/>
+
+                                <ProgressBar x:Name="RamBar"
+                                             Maximum="100"/>
+
+                                <TextBlock x:Name="RamDetail"
+                                           Text="RAM情報を取得中..."
+                                           Foreground="#C0CDE0"
+                                           FontSize="12"
+                                           Margin="0,16,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="GRAPHICS MONITOR"
+                                           Foreground="#9BAAC1"
+                                           FontSize="10"/>
+
+                                <TextBlock Text="Intel UHD Graphics"
+                                           FontSize="19"
+                                           Margin="0,13,0,8"/>
+
+                                <TextBlock x:Name="GpuTempText"
+                                           Text="GPU温度: 未取得"
+                                           Foreground="#91C8FF"/>
+
+                                <TextBlock Text="Integrated Graphics"
+                                           Foreground="#9BAAC1"
+                                           FontSize="10"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="SYSTEM STATUS"
+                                           Foreground="#9BAAC1"
+                                           FontSize="10"/>
+
+                                <TextBlock x:Name="SystemStatusText"
+                                           Text="状態: 起動準備中"
+                                           Margin="0,12,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+
+                    <!-- MEMORY PAGE -->
+                    <StackPanel x:Name="MemoryPage"
+                                Visibility="Collapsed">
+
+                        <TextBlock Text="Memory Management"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="メモリ使用状況とアプリケーションの消費量"
+                                   Foreground="#9BAAC1"
+                                   Margin="0,7,0,22"/>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="PHYSICAL MEMORY"
+                                           Foreground="#9BAAC1"/>
+
+                                <TextBlock x:Name="MemoryPageUsage"
+                                           Text="取得中..."
+                                           FontSize="28"
+                                           Margin="0,17"/>
+
+                                <ProgressBar x:Name="MemoryPageBar"
+                                             Maximum="100"/>
+
+                                <TextBlock x:Name="MemoryPageDetail"
+                                           Text=""
+                                           Margin="0,17,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="メモリ情報を更新"
+                                Style="{StaticResource ActionButton}"
+                                Click="RefreshMemory_Click"
+                                Width="180"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <!-- JUNK PAGE -->
+                    <StackPanel x:Name="JunkPage"
+                                Visibility="Collapsed">
+
+                        <TextBlock Text="Junk File Scanner"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="一時ファイルの検出。削除はまだ行いません。"
+                                   Foreground="#9BAAC1"
+                                   Margin="0,7,0,22"/>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="SCAN RESULT"
+                                           Foreground="#9BAAC1"/>
+
+                                <TextBlock x:Name="JunkResult"
+                                           Text="スキャンを開始してください"
+                                           FontSize="19"
+                                           Margin="0,17"/>
+
+                                <TextBlock x:Name="JunkDetail"
+                                           Text=""
+                                           Foreground="#C0CDE0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="一時ファイルをスキャン"
+                                Style="{StaticResource ActionButton}"
+                                Click="ScanJunk_Click"
+                                Width="210"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <!-- STARTUP PAGE -->
+                    <StackPanel x:Name="StartupPage"
+                                Visibility="Collapsed">
+
+                        <TextBlock Text="Startup Manager"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="Windows起動時に実行される登録項目"
+                                   Foreground="#9BAAC1"
+                                   Margin="0,7,0,22"/>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="STARTUP ENTRIES"
+                                           Foreground="#9BAAC1"
+                                           Margin="0,0,0,13"/>
+
+                                <ListBox x:Name="StartupList"
+                                         Height="330"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="一覧を更新"
+                                Style="{StaticResource ActionButton}"
+                                Click="RefreshStartup_Click"
+                                Width="150"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <!-- PC INFO PAGE -->
+                    <StackPanel x:Name="PCPage"
+                                Visibility="Collapsed">
+
+                        <TextBlock Text="PC Information"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"/>
+
+                        <Border Style="{StaticResource CardStyle}"
+                                Margin="0,20,14,16">
+                            <TextBlock x:Name="PCInfoText"
+                                       Text="情報を取得中..."
+                                       FontSize="14"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Button Content="PC情報を更新"
+                                Style="{StaticResource ActionButton}"
+                                Click="RefreshPCInfo_Click"
+                                Width="160"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <!-- SETTINGS PAGE -->
+                    <StackPanel x:Name="SettingsPage"
+                                Visibility="Collapsed">
+
+                        <TextBlock Text="Settings"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"/>
+
+                        <Border Style="{StaticResource CardStyle}"
+                                Margin="0,20,14,16">
+                            <StackPanel>
+                                <TextBlock Text="LITEBOOST LIQUID GLASS"
+                                           FontSize="19"
+                                           FontWeight="SemiBold"/>
+
+                                <TextBlock Text="Version 1.1"
+                                           Foreground="#91C8FF"
+                                           Margin="0,13,0,0"/>
+
+                                <TextBlock Text="Windows 11 / .NET 10 / WPF"
+                                           Foreground="#C0CDE0"
+                                           Margin="0,9,0,0"/>
+
+                                <TextBlock Text="軽量なPC監視と安全な管理を目指すツールです。"
+                                           TextWrapping="Wrap"
+                                           Foreground="#9BAAC1"
+                                           Margin="0,20,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
